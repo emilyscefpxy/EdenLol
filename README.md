@@ -26,6 +26,8 @@ This repository contains Roblox Lua scripts to build a social deduction game ins
 - `src/AdminPanel.client.lua` - Optional admin control panel UI.
 - `src/MapBuilder.lua` - Map builder for a themed play space.
 - `src/BuildGame.server.lua` - Script to build the map and lighting at runtime.
+- `src/GameAutoFixer.lua` - Auto-fix helper that resolves common stuck states.
+- `src/USGovGamePack.server.lua` - Single-file installer that builds every script in Studio.
 
 ## Setup in Roblox Studio
 
@@ -36,6 +38,7 @@ This repository contains Roblox Lua scripts to build a social deduction game ins
 5. Build a client UI that consumes the `StateUpdate`, `Legislative`, and `StartGame` remotes.
 6. (Optional) Place `AdminPanel.client.lua` in `StarterPlayerScripts` for an admin panel UI.
 7. (Optional) Place `BuildGame.server.lua` in `ServerScriptService` to auto-build the map.
+8. (Optional) Drop `USGovGamePack.server.lua` into `ServerScriptService` to auto-generate all scripts.
 
 ## Admin Commands
 
@@ -60,3 +63,4 @@ Admins can use chat commands (prefix `!`) or the admin panel to run game-control
 - `GameState:checkInstantWin()` implements the Director (Hitler) instant win check after 3 Autocracy policies and a successful Vice President election.
 - `Board:getAutocracyPower()` returns the special power to resolve based on player count.
 - The server script is a base example; add validation, UI, and anti-cheat as needed.
+- `GameAutoFixer` runs a light-weight auto-recovery loop to clear stuck phases or missing players.

@@ -4,6 +4,8 @@ local Players = game:GetService("Players")
 local GameConstants = require(script.Parent.GameConstants)
 local GameState = require(script.Parent.GameState)
 local AdminService = require(script.Parent.AdminService)
+local GameAutoFixer = require(script.Parent.GameAutoFixer)
+local RunService = game:GetService("RunService")
 
 local Remotes = ReplicatedStorage:FindFirstChild("USGovRemotes") or Instance.new("Folder")
 Remotes.Name = "USGovRemotes"
@@ -39,6 +41,7 @@ AdminFeedbackEvent.Parent = Remotes
 
 local gameState = GameState.new()
 local adminService = AdminService.new(gameState)
+local autoFixer = GameAutoFixer.new(gameState)
 
 local function broadcastState()
     StateEvent:FireAllClients({
@@ -98,6 +101,10 @@ Players.PlayerRemoving:Connect(function()
     if gameState.phase ~= GameConstants.Phase.GameOver then
         broadcastState()
     end
+end)
+
+RunService.Heartbeat:Connect(function()
+    autoFixer:run()
 end)
 
 StartGameEvent.OnServerEvent:Connect(function(player)

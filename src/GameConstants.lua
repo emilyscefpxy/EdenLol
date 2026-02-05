@@ -55,6 +55,7 @@ GameConstants.PolicyCounts = {
 GameConstants.Admin = {
     UserIds = {},
     CommandPrefix = "!",
+    AutoFixInterval = 5,
 }
 
 GameConstants.AdminCommands = {

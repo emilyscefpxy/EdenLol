@@ -1,12 +1,24 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local GameConstants = require(script.Parent.GameConstants)
-
 local player = Players.LocalPlayer
 local remotes = ReplicatedStorage:WaitForChild("USGovRemotes")
 local adminEvent = remotes:WaitForChild("AdminCommand")
 local adminFeedback = remotes:WaitForChild("AdminFeedback")
+
+local AdminCommands = {
+    Host = "host",
+    Start = "start",
+    End = "end",
+    Skip = "skip",
+    EnactDemocracy = "enact_democracy",
+    EnactAutocracy = "enact_autocracy",
+    ForcePresident = "force_president",
+    Investigate = "investigate",
+    SpecialElection = "special_election",
+    PolicyPeek = "policy_peek",
+    Execute = "execute",
+}
 
 local function createButton(parent, text, position)
     local button = Instance.new("TextButton")
@@ -73,16 +85,16 @@ local function addButton(label, command)
     end)
 end
 
-addButton("Host Lobby", GameConstants.AdminCommands.Host)
-addButton("Start Game", GameConstants.AdminCommands.Start)
-addButton("Skip President", GameConstants.AdminCommands.Skip)
-addButton("Enact Democracy", GameConstants.AdminCommands.EnactDemocracy)
-addButton("Enact Autocracy", GameConstants.AdminCommands.EnactAutocracy)
-addButton("Force President", GameConstants.AdminCommands.ForcePresident)
-addButton("Investigate", GameConstants.AdminCommands.Investigate)
-addButton("Special Election", GameConstants.AdminCommands.SpecialElection)
-addButton("Policy Peek", GameConstants.AdminCommands.PolicyPeek)
-addButton("Execute Player", GameConstants.AdminCommands.Execute)
+addButton("Host Lobby", AdminCommands.Host)
+addButton("Start Game", AdminCommands.Start)
+addButton("Skip President", AdminCommands.Skip)
+addButton("Enact Democracy", AdminCommands.EnactDemocracy)
+addButton("Enact Autocracy", AdminCommands.EnactAutocracy)
+addButton("Force President", AdminCommands.ForcePresident)
+addButton("Investigate", AdminCommands.Investigate)
+addButton("Special Election", AdminCommands.SpecialElection)
+addButton("Policy Peek", AdminCommands.PolicyPeek)
+addButton("Execute Player", AdminCommands.Execute)
 
 adminFeedback.OnClientEvent:Connect(function(message)
     feedback.Text = message
